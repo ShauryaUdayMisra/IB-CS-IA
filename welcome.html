@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Border Health & Wellbeing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sage: #6B8F71;
+    --sage-light: #A8C5AE;
+    --sage-pale: #EAF2EB;
+    --clay: #B07D62;
+    --clay-light: #D4A98A;
+    --dawn: #F5EDE4;
+    --dusk: #2C3830;
+    --mist: #F9F5F0;
+    --stone: #8A8680;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--mist);
+    color: var(--dusk);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(249,245,240,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(107,143,113,0.15);
+    transition: all 0.3s ease;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--dusk);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--sage); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+
+  .nav-cta {
+    background: var(--sage);
+    color: white !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 2rem;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--dusk) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 55%;
+    height: 90%;
+    background: radial-gradient(ellipse at center, var(--sage-pale) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-label::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--sage);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.12;
+    color: var(--dusk);
+    margin-bottom: 1.8rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--stone);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--dusk);
+    color: white;
+    padding: 0.9rem 2.2rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--dusk);
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+    padding: 0.9rem 0;
+  }
+  .btn-ghost:hover { gap: 0.7rem; color: var(--sage); }
+  .btn-ghost span { font-size: 1.1rem; }
+
+  /* Hero visual panel */
+  .hero-visual {
+    position: relative;
+    height: 560px;
+    display: flex; justify-content: center; align-items: center;
+  }
+
+  .hero-card-main {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 280px;
+    box-shadow: 0 2px 40px rgba(44,56,48,0.08);
+    position: relative; z-index: 2;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .mood-orb {
+    width: 70px; height: 70px;
+    background: var(--sage-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.8rem;
+  }
+
+  .hero-card-main h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--dusk);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-card-main p {
+    font-size: 0.82rem;
+    color: var(--stone);
+    line-height: 1.5;
+  }
+
+  .mood-bar-wrap { margin-top: 1.5rem; }
+  .mood-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--stone);
+    margin-bottom: 0.4rem;
+  }
+  .mood-bar {
+    height: 6px;
+    background: var(--sage-pale);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+  }
+  .mood-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--sage);
+  }
+  .mood-bar-fill.amber { background: var(--clay-light); }
+
+  .hero-card-float {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.4rem;
+    box-shadow: 0 2px 20px rgba(44,56,48,0.08);
+    font-size: 0.82rem;
+  }
+  .hero-card-float.f1 { top: 60px; right: 0; animation: float 7s 1s ease-in-out infinite; }
+  .hero-card-float.f2 { bottom: 80px; left: 10px; animation: float 5s 0.5s ease-in-out infinite; }
+
+  .fc-label { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stone); margin-bottom: 0.3rem; }
+  .fc-val { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: var(--dusk); }
+  .fc-sub { font-size: 0.75rem; color: var(--sage); margin-top: 0.1rem; }
+
+  /* FEATURES */
+  .features {
+    padding: 8rem 4rem;
+    background: white;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--dusk);
+    text-align: center;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--stone);
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 4rem;
+    line-height: 1.7;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: var(--mist);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+  .feature-card:hover { transform: translateY(-4px); }
+
+  .feature-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-card:nth-child(1) .feature-icon { background: var(--sage-pale); }
+  .feature-card:nth-child(2) .feature-icon { background: #EFF0FB; }
+  .feature-card:nth-child(3) .feature-icon { background: var(--dawn); }
+
+  .feature-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--dusk);
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-card p {
+    font-size: 0.88rem;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* TESTIMONIAL STRIP */
+  .testimonial {
+    background: var(--dusk);
+    color: white;
+    padding: 6rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.9);
+  }
+  .testimonial-text em { color: var(--sage-light); font-style: italic; }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 2rem;
+  }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 500; color: white;
+  }
+  .author-name { font-size: 0.9rem; font-weight: 400; }
+  .author-role { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 0.15rem; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--sage-light);
+    line-height: 1;
+  }
+  .stat-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-top: 0.5rem; line-height: 1.4; }
+
+  /* CTA FOOTER */
+  .cta-section {
+    padding: 8rem 4rem;
+    text-align: center;
+    background: var(--sage-pale);
+  }
+
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--dusk);
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+
+  .cta-section p {
+    font-size: 1rem;
+    color: var(--stone);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .cta-disclaimer {
+    font-size: 0.78rem;
+    color: var(--stone);
+    margin-top: 1.5rem;
+  }
+
+  footer {
+    background: var(--dusk);
+    color: rgba(255,255,255,0.4);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.7); }
+  .footer-logo span { color: var(--sage-light); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Border <span>Health</span></div>
+  <ul class="nav-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="#">Community</a></li>
+    <li><a href="#" class="nav-cta">Get started</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Mental health & wellbeing</div>
+    <h1>A calmer path<br>to <em>knowing yourself</em></h1>
+    <p class="hero-desc">Border Health is your gentle companion for daily emotional check-ins, mood tracking, and guided wellbeing — designed for people navigating the borderlands of health.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Begin your journey</a>
+      <a href="#" class="btn-ghost">Learn more <span>→</span></a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-main">
+      <div class="mood-orb">🌿</div>
+      <h3>Good morning, Maya</h3>
+      <p>How are you feeling today? Your streak is 12 days strong.</p>
+      <div class="mood-bar-wrap">
+        <div class="mood-bar-label"><span>Calm</span><span>78%</span></div>
+        <div class="mood-bar"><div class="mood-bar-fill" style="width: 78%"></div></div>
+        <div class="mood-bar-label"><span>Energy</span><span>52%</span></div>
+        <div class="mood-bar"><div class="mood-bar-fill amber" style="width: 52%"></div></div>
+      </div>
+    </div>
+    <div class="hero-card-float f1">
+      <div class="fc-label">Weekly insight</div>
+      <div class="fc-val">↑ 18%</div>
+      <div class="fc-sub">more restful days</div>
+    </div>
+    <div class="hero-card-float f2">
+      <div class="fc-label">Today's prompt</div>
+      <div class="fc-val" style="font-size: 0.9rem; font-family: 'DM Sans'; margin-top: 0.3rem; color: var(--dusk);">What brought you<br>joy this week?</div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="section-label">What we offer</div>
+  <h2 class="section-title">Everything you need to<br>feel better, one day at a time</h2>
+  <p class="section-sub">Tools rooted in evidence-based wellbeing practices, designed with compassion and without judgement.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🧘</div>
+      <h3>Daily mood check-ins</h3>
+      <p>Gentle daily prompts help you track your emotional patterns and discover what truly affects your wellbeing.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Wellbeing insights</h3>
+      <p>Visual summaries of your mood trends, sleep patterns, and progress — helping you understand yourself better.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤝</div>
+      <h3>Guided support</h3>
+      <p>Access a library of mindfulness exercises, breathing techniques, and reflective journaling tools, any time you need.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div>
+    <p class="testimonial-text">"Border Health helped me finally understand my <em>patterns</em> — it's the first app that felt like it truly got me."</p>
+    <div class="testimonial-author">
+      <div class="author-avatar">SR</div>
+      <div>
+        <div class="author-name">Sarah R.</div>
+        <div class="author-role">Member since 2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">94%</div>
+      <div class="stat-desc">of members report feeling more self-aware within 30 days</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12k+</div>
+      <div class="stat-desc">people supported on their wellbeing journey</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.8★</div>
+      <div class="stat-desc">average rating from verified users</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">365</div>
+      <div class="stat-desc">days of content to guide and inspire you</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to start<br>feeling like yourself again?</h2>
+  <p>Join thousands of people building a healthier relationship<br>with their own mind. It's free to begin.</p>
+  <a href="#" class="btn-primary" style="font-size: 1rem; padding: 1rem 2.8rem;">Create your free account</a>
+  <p class="cta-disclaimer">No credit card required · Cancel any time · Your data stays private</p>
+</section>
+
+<footer>
+  <div class="footer-logo">Border <span>Health</span></div>
+  <div>© 2025 Border Health & Wellbeing. All rights reserved.</div>
+  <div>Privacy · Terms · Support</div>
+</footer>
+
+</body>
+</html>
