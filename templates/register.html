@@ -1,28 +1,325 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — Border Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-<html> 
+    :root {
+        --sage: #6B8F71;
+        --sage-light: #A8C5AE;
+        --sage-pale: #EAF2EB;
+        --clay: #B07D62;
+        --clay-light: #D4A98A;
+        --dawn: #F5EDE4;
+        --dusk: #2C3830;
+        --mist: #F9F5F0;
+        --stone: #8A8680;
+    }
 
-<head> 
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--mist);
+        color: var(--dusk);
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
 
-    <title>Register</title> 
+    /* LEFT PANEL */
+    .brand-panel {
+        background: var(--dusk);
+        padding: 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
 
-</head> 
+    .brand-panel::before {
+        content: '';
+        position: absolute;
+        top: -20%;
+        left: -20%;
+        width: 80%;
+        height: 80%;
+        background: radial-gradient(ellipse at center, rgba(107,143,113,0.25) 0%, transparent 65%);
+        pointer-events: none;
+    }
 
-<body style="text-align:center; margin-top:100px;"> 
+    .brand-panel::after {
+        content: '';
+        position: absolute;
+        bottom: -10%;
+        right: -10%;
+        width: 60%;
+        height: 60%;
+        background: radial-gradient(ellipse at center, rgba(168,197,174,0.12) 0%, transparent 65%);
+        pointer-events: none;
+    }
 
-    <h2>Register Page</h2> 
+    .logo {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: white;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        position: relative; z-index: 1;
+    }
+    .logo span { color: var(--sage-light); }
 
-    <form action="/register" method="POST"> 
+    .brand-body {
+        position: relative; z-index: 1;
+    }
 
-        <input type="text" name="username" placeholder="Enter username" required><br><br> 
+    .brand-body h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        font-weight: 300;
+        color: white;
+        line-height: 1.2;
+        margin-bottom: 1.2rem;
+    }
+    .brand-body h2 em { font-style: italic; color: var(--sage-light); }
 
-        <input type="password" name="password" placeholder="Enter password" required><br><br> 
+    .brand-body p {
+        font-size: 0.9rem;
+        font-weight: 300;
+        color: rgba(255,255,255,0.5);
+        line-height: 1.8;
+        max-width: 340px;
+    }
 
-        <input type="date" name="dob" required><br><br> 
+    .brand-features {
+        position: relative; z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
 
-        <button type="submit">Register</button> 
+    .brand-feature {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        font-size: 0.82rem;
+        color: rgba(255,255,255,0.55);
+    }
 
-    </form> 
-    {% if message %}
-    <p style="color:green;">{{ message }}</p>
-    {% endif %}
+    .brand-feature-dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: var(--sage);
+        flex-shrink: 0;
+    }
+
+    /* RIGHT PANEL — FORM */
+    .form-panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 3rem;
+    }
+
+    .form-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .form-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .form-label {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-bottom: 0.75rem;
+        display: flex; align-items: center; gap: 0.6rem;
+    }
+    .form-label::before {
+        content: '';
+        display: block; width: 24px; height: 1px;
+        background: var(--sage);
+    }
+
+    .form-header h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.4rem;
+        font-weight: 300;
+        color: var(--dusk);
+        line-height: 1.15;
+    }
+
+    .form-header p {
+        margin-top: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--stone);
+        font-weight: 300;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--stone);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 0.85rem 1.1rem;
+        border: 1.5px solid rgba(44,56,48,0.12);
+        border-radius: 10px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 300;
+        color: var(--dusk);
+        background: white;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+        border-color: var(--sage);
+        box-shadow: 0 0 0 3px rgba(107,143,113,0.1);
+    }
+
+    .form-group input::placeholder { color: rgba(138,134,128,0.6); }
+
+    .form-hint {
+        margin-top: 0.35rem;
+        font-size: 0.75rem;
+        color: var(--stone);
+        font-weight: 300;
+    }
+
+    .btn-submit {
+        width: 100%;
+        margin-top: 0.5rem;
+        padding: 0.95rem;
+        background: var(--dusk);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.15s;
+    }
+    .btn-submit:hover { background: var(--sage); transform: translateY(-1px); }
+
+    .form-footer {
+        margin-top: 1.5rem;
+        text-align: center;
+        font-size: 0.84rem;
+        color: var(--stone);
+    }
+    .form-footer a {
+        color: var(--sage);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .form-footer a:hover { text-decoration: underline; }
+
+    .alert {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-size: 0.84rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .alert-error {
+        background: #FEF2F2;
+        color: #991B1B;
+        border: 1px solid #FECACA;
+    }
+    .alert-success {
+        background: var(--sage-pale);
+        color: #1A4731;
+        border: 1px solid var(--sage-light);
+    }
+</style>
+</head>
+<body>
+
+<div class="brand-panel">
+    <a href="/" class="logo">Border <span>Health</span></a>
+
+    <div class="brand-body">
+        <h2>Begin your<br><em>wellbeing</em><br>journey today</h2>
+        <p style="margin-top:1rem;">Join thousands of people building a healthier relationship with their own mind. It's free to begin.</p>
+    </div>
+
+    <div class="brand-features">
+        <div class="brand-feature">
+            <div class="brand-feature-dot"></div>
+            Daily mood check-ins & emotional tracking
+        </div>
+        <div class="brand-feature">
+            <div class="brand-feature-dot"></div>
+            Personal wellbeing insights & trend reports
+        </div>
+        <div class="brand-feature">
+            <div class="brand-feature-dot"></div>
+            Guided mindfulness & reflection tools
+        </div>
+    </div>
+</div>
+
+<div class="form-panel">
+    <div class="form-card">
+        <div class="form-header">
+            <div class="form-label">Free account</div>
+            <h1>Create your<br>account</h1>
+            <p>Your data stays private. No credit card required.</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-error">⚠ {{ error }}</div>
+        {% endif %}
+        {% if success %}
+        <div class="alert alert-success">✓ {{ success }}</div>
+        {% endif %}
+
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+                <p class="form-hint">Used to personalise your experience.</p>
+            </div>
+            <button type="submit" class="btn-submit">Create account</button>
+        </form>
+
+        <p class="form-footer">
+            Already have an account? <a href="/login">Sign in</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

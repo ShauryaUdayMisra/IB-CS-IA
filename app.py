@@ -9,12 +9,14 @@ def welcome():
     return render_template('welcome.html')
 @app.route("/login")
 def login():
-    message = request.args.get('error') or request.args.get('success')
-    return render_template('login.html', message=message)
+    error = request.args.get('error')
+    success = request.args.get('success')
+    return render_template('login.html', error=error, success=success)
 @app.route("/register")
 def register():
-    message = request.args.get('error') or request.args.get('success')
-    return render_template('register.html', message=message)
+    error = request.args.get('error')
+    success = request.args.get('success')
+    return render_template('register.html', error=error, success=success)
 @app.route("/register", methods=['POST'])
 def register_user():
     return save_user()
